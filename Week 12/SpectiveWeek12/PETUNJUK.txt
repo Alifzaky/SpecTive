@@ -1,0 +1,35 @@
+PATCH WEEK 12 SPECTIVE: CRUD LAPTOP + IMAGE UPLOAD
+
+Isi ZIP ini adalah file yang ditambah atau diubah pada project SpecTive.
+Jangan menimpa seluruh project. Salin folder-folder di dalam ZIP ke folder root project Laravel-mu dan izinkan Windows mengganti file yang sudah ada.
+
+FILE BARU:
+- database/migrations/2026_12_02_000000_add_image_to_laptops_table.php
+- resources/views/laptops/form.blade.php
+- resources/views/laptops/manage.blade.php
+
+FILE YANG DIUBAH:
+- app/Http/Controllers/LaptopController.php
+- app/Models/Laptop.php
+- resources/views/home.blade.php
+- routes/web.php
+- public/js/index.js
+
+SETELAH MENYALIN FILE:
+1. Buka terminal pada root project.
+2. Jalankan: php artisan migrate
+3. Jalankan: php artisan storage:link
+4. Jalankan: php artisan optimize:clear
+5. Jalankan: php artisan serve
+6. Buka: http://127.0.0.1:8000/laptops/manage
+
+PENTING:
+- Jangan jalankan php artisan migrate:fresh. Perintah tersebut menghapus tabel dan data yang ada.
+- Project ini memakai tabel laptops, bukan programs. Kolom image ditambahkan ke tabel laptops.
+- Kolom thumbnail tetap dipertahankan untuk gambar URL dari data seed lama. Gambar upload baru menggunakan kolom image.
+- Form tambah mewajibkan gambar. Form edit membolehkan gambar dikosongkan agar gambar sebelumnya tetap dipakai.
+- Maksimum ukuran gambar adalah 2048 KB atau 2 MB.
+- Halaman utama tetap berada di URL /. Link Kelola Data Laptop tersedia di bagian katalog.
+- Halaman pengelolaan belum memakai autentikasi. Gunakan untuk kebutuhan tugas lokal/demo, jangan dipublikasikan tanpa pengamanan akses.
+
+Periksa konfigurasi database pada file .env sebelum menjalankan migration.
